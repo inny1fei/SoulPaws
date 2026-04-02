@@ -1,0 +1,176 @@
+@import url('https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Patrick+Hand&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-mint-green: #E1F5FE;
+  --color-sakura-pink: #FCE4EC;
+  --color-lemon-yellow: #FFF9C4;
+  --color-lilac-purple: #F3E5F5;
+  --color-ink: #444444;
+  --color-cream: #FFFDF5;
+  --color-card-bg: rgba(255, 255, 255, 0.9);
+  --border-color: rgba(68, 68, 68, 0.05);
+}
+
+@layer base {
+  body {
+    @apply bg-cream text-ink antialiased;
+    font-family: 'Patrick Hand', 'Ma Shan Zheng', cursive;
+    font-size: 16px;
+    line-height: 1.85;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: -20%;
+    z-index: -2;
+    pointer-events: none;
+    background:
+      radial-gradient(closest-side at 20% 25%, rgba(225, 245, 254, 0.85) 0%, rgba(225, 245, 254, 0) 65%),
+      radial-gradient(closest-side at 80% 20%, rgba(243, 229, 245, 0.9) 0%, rgba(243, 229, 245, 0) 70%),
+      radial-gradient(closest-side at 75% 85%, rgba(255, 249, 196, 0.85) 0%, rgba(255, 249, 196, 0) 70%),
+      radial-gradient(closest-side at 15% 80%, rgba(252, 228, 236, 0.85) 0%, rgba(252, 228, 236, 0) 70%),
+      radial-gradient(closest-side at 50% 55%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 60%);
+    filter: blur(60px) saturate(115%);
+    opacity: 0.95;
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.10'/%3E%3C/svg%3E");
+    opacity: 0.05;
+    mix-blend-mode: multiply;
+  }
+
+  h1, h2, h3, h4, .font-serif {
+    font-family: 'Ma Shan Zheng', cursive;
+    letter-spacing: 0.1em;
+    line-height: 1.5;
+  }
+
+  /* 输入框 focus 效果 */
+  .form-input {
+    @apply w-full bg-white/70 border-2 border-transparent rounded-3xl p-4 text-lg font-serif placeholder:text-ink/30 transition-all duration-300 outline-none;
+    pointer-events: auto;
+  }
+
+  .form-input:focus {
+    @apply bg-white ring-4 ring-sakura-pink/40 border-sakura-pink/80;
+  }
+
+  /* 全局滚动条美化 */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-lilac-purple/60 rounded-full;
+    border: 2px solid var(--color-cream);
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+}
+
+.doodle-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.doodle {
+  position: absolute;
+  opacity: 0.12;
+  filter: drop-shadow(0 2px 0 rgba(68, 68, 68, 0.08));
+  transform-origin: center;
+  animation: doodle-jitter 6s ease-in-out infinite;
+}
+
+@keyframes doodle-jitter {
+  0% { transform: translate(0, 0) rotate(-1deg); }
+  30% { transform: translate(1px, -1px) rotate(1deg); }
+  60% { transform: translate(-1px, 1px) rotate(-1deg); }
+  100% { transform: translate(0, 0) rotate(-1deg); }
+}
+
+/* 水彩晕染卡片基础样式 */
+.card-base {
+  @apply bg-card-bg border transition-all duration-500;
+  border-color: var(--border-color);
+  border-radius: 46% 54% 44% 56% / 54% 44% 56% 46%;
+  box-shadow: 
+    0 10px 30px -18px rgba(0, 0, 0, 0.18),
+    0 0 0 1px rgba(255, 255, 255, 0.7) inset,
+    0 0 30px 0 rgba(225, 245, 254, 0.45),
+    0 0 26px 0 rgba(252, 228, 236, 0.35);
+  backdrop-filter: blur(8px);
+}
+
+.card-base:hover {
+  transform: translateY(-4px);
+  box-shadow: 
+    0 16px 46px -28px rgba(0, 0, 0, 0.22),
+    0 0 0 1px rgba(255, 255, 255, 0.8) inset,
+    0 0 34px 6px rgba(243, 229, 245, 0.55),
+    0 0 30px 4px rgba(255, 249, 196, 0.35);
+}
+
+/* 侧边栏样式重塑 */
+.sidebar {
+  @apply fixed top-0 left-0 h-screen w-72 bg-white/35 border-r p-8 flex flex-col z-50;
+  border-color: var(--border-color);
+  backdrop-filter: blur(24px) saturate(120%);
+}
+
+/* 主内容区样式重塑 */
+.main-content {
+  @apply ml-72 p-10 w-[calc(100%-18rem)];
+}
+
+/* 交互动效 */
+.subtle-hover {
+  @apply transition-all duration-300 rounded-xl;
+}
+
+.subtle-hover:hover {
+  @apply bg-lemon-yellow/40;
+  transform: scale(1.02);
+}
+
+/* 胶带效果 (Tape) */
+.tape-do {
+  @apply relative px-4 py-1 inline-block bg-mint-green/60 text-sm rotate-[-2deg] shadow-sm;
+  mask-image: url("data:image/svg+xml,%3Csvg width='100%25' height='20' viewBox='0 0 100 20' preserveAspectRatio='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0 L10 5 L20 0 L30 5 L40 0 L50 5 L60 0 L70 5 L80 0 L90 5 L100 0 V20 L90 15 L80 20 L70 15 L60 20 L50 15 L40 20 L30 15 L20 20 L10 15 L0 20 Z'/%3E%3C/svg%3E");
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg width='100%25' height='20' viewBox='0 0 100 20' preserveAspectRatio='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0 L10 5 L20 0 L30 5 L40 0 L50 5 L60 0 L70 5 L80 0 L90 5 L100 0 V20 L90 15 L80 20 L70 15 L60 20 L50 15 L40 20 L30 15 L20 20 L10 15 L0 20 Z'/%3E%3C/svg%3E");
+}
+
+.tape-dont {
+  @apply relative px-4 py-1 inline-block bg-sakura-pink/60 text-sm rotate-[1deg] shadow-sm;
+  mask-image: url("data:image/svg+xml,%3Csvg width='100%25' height='20' viewBox='0 0 100 20' preserveAspectRatio='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0 L10 5 L20 0 L30 5 L40 0 L50 5 L60 0 L70 5 L80 0 L90 5 L100 0 V20 L90 15 L80 20 L70 15 L60 20 L50 15 L40 20 L30 15 L20 20 L10 15 L0 20 Z'/%3E%3C/svg%3E");
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg width='100%25' height='20' viewBox='0 0 100 20' preserveAspectRatio='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0 L10 5 L20 0 L30 5 L40 0 L50 5 L60 0 L70 5 L80 0 L90 5 L100 0 V20 L90 15 L80 20 L70 15 L60 20 L50 15 L40 20 L30 15 L20 20 L10 15 L0 20 Z'/%3E%3C/svg%3E");
+}
+
+/* 波浪动画 */
+@keyframes wave {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.animate-wave {
+  animation: wave 3s linear infinite;
+}
+
+@keyframes warn-pulse {
+  0%, 100% { filter: saturate(1); opacity: 1; }
+  50% { filter: saturate(1.4); opacity: 0.7; }
+}
+
+.warn-pulse {
+  animation: warn-pulse 1.2s ease-in-out infinite;
+}
